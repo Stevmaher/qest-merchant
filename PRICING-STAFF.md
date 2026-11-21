@@ -1,3 +1,7 @@
+# v2 update, November 21, 2026
+
+The older sections below describe the delivered v1.4 baseline. See LIVE-BACKEND.md for the current hosted schema, auth limits, real staff access, subscription administration and remaining release checks. No zero-vulnerability guarantee is made.
+
 # هامش الصفقة ومعاينة الموظفين | v1.4.0
 
 ## حاسبة الهامش قبل حفظ العقد
