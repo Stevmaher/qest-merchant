@@ -1,3 +1,11 @@
+# v2.0.1: separate founder dashboard
+
+Founder administration has moved to the standalone `/admin.html` entry on the website. It is not linked in the merchant app and its code is not included in the Android merchant-only build. Google OAuth returns to that exact page. The server still checks the immutable founder UUID before returning merchant lists/stats or allowing subscription/access changes. A guessed URL is not authorization. Non-founders see an access-denied page without admin data. No new financial or ledger access is granted by this move.
+
+Dashboard: merchant search and access/Pro filters, aggregate counters, manual refresh timestamp, subscription controls and suspend/restore controls. Existing transactionally tested server guards remain unchanged. All control changes require a review form and reason. No automatic refresh or continuous monitoring is claimed.
+
+Local dashboard tests cover signed-out/non-founder/founder views, no admin fetch for rejected users, filters, cancel and 320/390px widths. APK build excludes admin HTML/JS. Older notes describing an in-app founder panel are superseded by this update.
+
 # Waad v2: hosted pilot backend
 
 ## Current release scope
