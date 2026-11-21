@@ -47,6 +47,11 @@ public class MainActivity extends BridgeActivity {
 const manifestPath='android/app/src/main/AndroidManifest.xml';let manifest=await readFile(manifestPath,'utf8');if(!manifest.includes('android.permission.BLUETOOTH_CONNECT'))manifest=manifest.replace('</manifest>',`<uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
 <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
 <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
-</manifest>`);await writeFile(manifestPath,manifest);
+</manifest>`);if(!manifest.includes('app.waad.ledger'))manifest=manifest.replace('</activity>',`<intent-filter>
+<action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/>
+<data android:scheme="app.waad.ledger" android:host="auth" android:path="/callback"/>
+</intent-filter></activity>`);
+manifest=manifest.replace('android:allowBackup="true"','android:allowBackup="false"');
+await writeFile(manifestPath,manifest);
 const path='android/app/build.gradle';let s=await readFile(path,'utf8');s=s.replace(/versionCode \d+/,'versionCode 40').replace(/versionName "[^"]+"/,'versionName "2.0.0"');await writeFile(path,s);
 console.log('Waad Android project ready. Requires JDK 21 and Android SDK 36. Run npm run android:sync next.');
