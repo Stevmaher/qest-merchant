@@ -81,3 +81,6 @@
 - Margin is flat per deal, not APR or reducing-balance interest. Original financial formulas and schema are unchanged. Real RPC receives only its existing parameters; cost/rate metadata persists in demo only.
 - Staff views are demo UI/handler guards, not secure multi-user accounts. Production membership/RLS/RPC/actor audit remains unimplemented, not merely untested.
 - Android 1.4.0/code30 assembles and uses the same signing certificate as 1.2/1.3. Native phone/printer/splash acceptance remains unverified as described above.
+
+- Read back all 16 v1.4 source changes from GitHub and compared them with the tested source. Reconstructed returned code passes all 18 tests, production build, pricing/staff mobile/desktop UI checks, actual browser PWA install/standalone/offline checks, and zero-vulnerability audit.
+- v1.4 APK Drive download SHA-256 matches the original: 82a280fda10216964ca812cdcdb412653cec2cb817cdc0b742535c71499a594a (5,062,427 bytes).
