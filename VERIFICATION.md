@@ -49,3 +49,14 @@
 - تحويل أموال أو ردها، إرسال واتساب أو قراءته، اعتماد ضريبي للإيصال أو تدقيق أمني مستقل.
 
 راجع `ACCEPTANCE.md` قبل البيانات الحقيقية، و`BACKUP.md` قبل أي استعادة. العميل يستورد CSV للعملاء الجدد فقط، ولا يستورد مديونية قديمة آلياً. نشر الكود أو رفع zip ليس نشر التطبيق ولا اختبار Supabase.
+
+
+## v1.2.0 mobile and brand verification, 2026-11-21
+
+- 13 automated test groups pass. Both browser regression scripts pass at 320, 390 and 1440 pixels.
+- Production manifest, all declared icons, service-worker registration/control and offline root-shell reload pass. Static asset matching ignores response Vary headers so offline JS/CSS resolve correctly. No private/API runtime caching.
+- Actual Chrome PWA install and launch pass in a clean persistent browser profile. The browser app's user display preference is set to standalone and matchMedia confirms standalone after launch, not CSS display-mode emulation. Screenshot is desktop Chrome at a mobile-sized viewport, not a physical Android home-screen test.
+- Complete source read back from GitHub was reconstructed in a separate directory: npm ci, 13 test groups, production build, fresh Android project generation/sync and PWA install/offline test all pass.
+- Dependency audit reports zero vulnerabilities.
+- Android Gradle build attempt fails on installed Java 11 before SDK compilation. The generated Capacitor compile settings require JDK 21; Android SDK 36 is required and ANDROID_HOME is unset here. No APK is produced or claimed.
+- No live HTTPS hosting or Supabase project is configured. Native auth callback links, physical Android installation, native downloads/printing, launcher/splash appearance and release signing remain unverified. See MOBILE.md.
