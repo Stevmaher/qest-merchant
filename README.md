@@ -1,3 +1,7 @@
+# v2 update, November 21, 2026
+
+The older sections below describe the delivered v1.4 baseline. See LIVE-BACKEND.md for the current hosted schema, auth limits, real staff access, subscription administration and remaining release checks. No zero-vulnerability guarantee is made.
+
 # وعد | إدارة الأقساط والتحصيل اليومي
 
 الإصدار 1.4.0. React + Vite + Tailwind CSS + Supabase، بالعربية وRTL، بتصميم «الدفتر الأخضر». لا يستخدم Next.js. الهوية المعتمدة «وعد»، مع بقاء اسم حزمة المشروع والمستودع `qest-merchant`. اللوجو الأصلي SVG محدد المسارات في شاشة الدخول والهيدر، ورمز الشريط هو favicon. ترخيص الخط المستخدم في الأصل مرفق في `public/brand/`. أسماء ملفات النسخ وصيغتها القديمة لم تتغير حفاظاً على التوافق.
