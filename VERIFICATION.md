@@ -60,3 +60,12 @@
 - Dependency audit reports zero vulnerabilities.
 - First Android build stopped on Java 11. A portable Temurin JDK 21 and Android SDK 36/build-tools 36 were then installed, licenses accepted, and assembleDebug passed with 93 tasks. The 5,034,439-byte debug APK passes apksigner v2 verification; package app.waad.ledger, version 1.2.0/code12, min SDK 24/Android 7.0. SHA-256: 72ea574e826c5e1f437f181af6f82a677f9c7a3d7ad7ea7d812a6f50dbe8d825.
 - No live HTTPS hosting or Supabase project is configured. Native auth callback links, physical Android installation, native downloads/printing, launcher/splash appearance and release signing remain unverified. See MOBILE.md.
+
+## v1.3.0
+
+- 16 unit/database groups pass, including durable demo storage and account-bound outbox retry/conflict/isolation tests.
+- Existing UI suites pass. New production browser suite passes local customer portal/read-only checks, reminder review/demo-send guard, offline collection persistence across reload, and unstretched login logo at 360x780, 360x800, 412x915 and desktop.
+- Native Android launch resources now use a fixed 120dp square vector centered on a solid background, not a full-screen stretched bitmap.
+- Native Classic SPP/ESC-POS plugin compiles in a successful assembleDebug. No physical printer output or Android 12 permission acceptance has been tested.
+- APK 1.3.0/code20 signature verifies and certificate matches the original 1.2.0 APK.
+- Live financial sync, actual shareable customer links, automated WhatsApp, BLE compatibility and physical printer acceptance are not complete. See FEATURES-MOBILE.md.
