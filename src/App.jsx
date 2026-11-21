@@ -1,3 +1,4 @@
+import {installNativeAuth} from './lib/nativeAuth';
 import LandingPage from './components/LandingPage';
 import {Capacitor} from '@capacitor/core';
 import LegalPage from './components/LegalPage';
@@ -40,6 +41,7 @@ function Application() {
  const [session,setSession]=useState(null),[ready,setReady]=useState(!supabase),[data,setData]=useState(null),[section,setSection]=useState('collection'),[demo,setDemo]=useState(false),[error,setError]=useState(''),[modal,setModal]=useState(null),[revision,setRevision]=useState(0);
  useEffect(()=>{if(demo&&data){try{writeLocalDemo(data);}catch{setError('تعذر حفظ البيانات محلياً. نزّل نسخة احتياطية قبل إغلاق التطبيق.');}}},[demo,data]);
  const authAccount=useRef(null),currentAccount=useRef(null),loadNumber=useRef(0);currentAccount.current=demo?'demo':session?.user.id;
+ useEffect(()=>{let cleanup;installNativeAuth(e=>setError(errorMessage(e))).then(fn=>{cleanup=fn;}).catch(e=>setError(errorMessage(e)));return()=>cleanup?.();},[]);
  useEffect(()=>{if(!supabase)return;let alive=true;supabase.auth.getSession().then(({data,error})=>{if(!alive)return;if(error)setError(errorMessage(error));authAccount.current=data?.session?.user.id||null;setSession(data?.session||null);setReady(true);}).catch(err=>{if(alive){setError(errorMessage(err));setReady(true);}});const {data:listener}=supabase.auth.onAuthStateChange((_event,current)=>{if(alive){if(_event==='PASSWORD_RECOVERY')setRecovering(true);if(authAccount.current!==(current?.user.id||null)){setData(null);setModal(null);authAccount.current=current?.user.id||null;}setSession(current);setReady(true);}});return()=>{alive=false;listener.subscription.unsubscribe();};},[]);
  useEffect(()=>{if(demo)return;if(!session){setData(null);return;}let alive=true;const requestNumber=++loadNumber.current;setError('');loadMerchantData(session.user.id).then(result=>{if(alive&&requestNumber===loadNumber.current){setData(result);setRole(result.role||'owner');setLastUpdated(new Date());}}).catch(err=>{if(alive)setError(errorMessage(err));});return()=>{alive=false;};},[session?.user.id,demo,revision]);
  const enriched=useMemo(()=>{if(!data)return [];const customers=new Map(data.customers.map(c=>[c.id,c])),contracts=new Map(data.contracts.map(c=>[c.id,c]));return data.installments.map(i=>({...i,contract:contracts.get(i.contract_id),customer:customers.get(contracts.get(i.contract_id)?.customer_id)}));},[data]);
