@@ -1,6 +1,6 @@
 # Closed-pilot account provisioning: implementation design
 
-Status: design only. No provisioning endpoint or forced-change gate is deployed. Do not invite merchants yet.
+Status: historical design, paused November 21, 2026 after the owner chose merchant self-registration with Google instead. No provisioning endpoint or forced-change gate is deployed. This document is not an execution plan. Do not invite merchants until Google signup acceptance passes.
 
 ## Confirmed foundation
 
