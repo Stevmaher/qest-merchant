@@ -11,7 +11,7 @@ export async function fetchAll(table, merchantId) {
 }
 export async function loadMerchantData() {
  const {data,error}=await supabase.rpc('export_merchant_backup');
- if(error)throw error;return data;
+ if(error)throw error;if(data?.merchant?.plan_tier==='pro'&&(!data.merchant.pro_until||new Date(data.merchant.pro_until)<=new Date()))data.merchant.plan_tier='free';return data;
 }
 export async function runOperation(name,params){const {data,error}=await supabase.rpc(name,params);if(error)throw error;return data;}
 export async function createContract(values) {
