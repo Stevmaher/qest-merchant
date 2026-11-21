@@ -1,3 +1,11 @@
+# Android v2 Google pilot update
+
+The current APK adds external-browser Google sign-in with exact `app.waad.ledger://auth/callback` return, app-held PKCE code exchange, strict callback scheme/host/path matching, and warm/cold launch handlers. Supabase allows this exact redirect. App backups are disabled in the generated Android manifest. No token from a deep link is accepted. Browser and App plugins are installed from the lockfile.
+
+Built with JDK21/SDK36, using the same Android debug certificate as the previous pilot. This is not a Play Store release or a production signing key. Actual installed-device Google completion remains unverified. Test it before relying on the APK for real onboarding. Email/password auth is disabled on the server and removed from current login UI.
+
+The older notes below are historical. Their missing-native-auth statements are superseded by the implementation above, but the installed-device acceptance is still outstanding.
+
 # v2 update, November 21, 2026
 
 The older sections below describe the delivered v1.4 baseline. See LIVE-BACKEND.md for the current hosted schema, auth limits, real staff access, subscription administration and remaining release checks. No zero-vulnerability guarantee is made.
