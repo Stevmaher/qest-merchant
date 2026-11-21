@@ -4,7 +4,7 @@ export { Check, Plus, ArrowLeft, Wallet, LayoutDashboard, Users, Settings, LogOu
 export const money = amount => new Intl.NumberFormat('en-EG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(amount || 0));
 export const moneyText = amount => `${money(amount)} ج.م`;
 export const dateText = value => new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
-export function Brand() { return <div className="brand"><span className="wordmark">قسط<span>▪</span></span><small>دفتر تجارتك الرقمي</small></div>; }
+export function Brand() { return <div className="brand"><img className="brand-logo" src="/brand/waad-lockup.svg" alt="وعد" width="142" height="56"/><small>دفتر تجارتك الرقمي</small></div>; }
 export function Button({ children, variant = 'primary', className = '', ...props }) { return <button className={`btn ${variant} ${className}`} {...props}>{children}</button>; }
 export function Field({ label, error, children, ...props }) { return <label className="field"><span>{label}</span>{children || <input {...props} />} {error && <small className="error">{error}</small>}</label>; }
 export function Alert({ children, type = 'error' }) { return children ? <div className={`alert ${type}`} role={type === 'error' ? 'alert' : 'status'}>{children}</div> : null; }
