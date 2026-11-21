@@ -12,7 +12,7 @@ const login=(db,id)=>db.exec(`reset role;set role authenticated;set request.jwt.
 async function create(db,down=20){const id=uuid();await db.query('select create_installment_contract($1,null,$2,$3,null,$4,100,$5,2,$6)',[id,'عميل','201012345678','سلعة',down,'2026-01-31']);return id;}
 async function snapshot(db){return (await db.query('select export_merchant_backup() as data')).rows[0].data;}
 test('Receipt numbering, corrections, down-payment cash, follow-ups, reschedule history, tenant isolation and recovery round-trip',async()=>{
- const db=await database();let recovery;
+ let db=await database();let recovery;
  try{
  await login(db,a);const id=await create(db);let p=await snapshot(db);assert.equal(p.cashEntries[0].amount,20);assert.equal(p.receipts[0].receipt_number,1);const customer=p.customers[0].id;const first=p.installments.find(i=>i.installment_number===1);const payId=uuid();
  await db.query("select record_installment_payment($1,10,'cash','دفعة',$2)",[first.id,payId]);p=await snapshot(db);assert.deepEqual(p.receipts.map(r=>Number(r.receipt_number)).sort(),[1,2]);
@@ -31,11 +31,14 @@ test('Receipt numbering, corrections, down-payment cash, follow-ups, reschedule 
  await assert.rejects(db.query('select import_customers($1)',[JSON.stringify(imported)]));assert.equal((await snapshot(db)).customers.length,before,'batch rolls back entirely');
  const valid=[{id:uuid(),full_name:'جديد',phone:'201011111111',national_id_or_note:''}];await db.query('select import_customers($1)',[JSON.stringify(valid)]);await db.query('select import_customers($1)',[JSON.stringify(valid)]);assert.equal((await snapshot(db)).customers.length,before+1,'retry not duplicated');
  p=await snapshot(db);const backup=await createBackup(p);await validateBackup(backup);
+ // Release the first WASM database before opening the restore target. The complete
+ // snapshot is already in memory; keeping both engines alive can exceed CI memory.
+ await db.close();db=null;
  recovery=await database();await restoreBackup(recovery,backup,a);await login(recovery,a);const restored=await snapshot(recovery);
  for(const key of ['customers','contracts','installments','payments','reversals','receipts','cashEntries','followUps','contractEvents','receiptCounters'])assert.deepEqual(restored[key],p[key],'roundtrip '+key);
  await assert.rejects(restoreBackup(recovery,backup,a),'non-empty restore refused');
  await recovery.exec('reset role;');const live=current[0];await login(recovery,a);await recovery.query("select record_installment_payment($1,1,'cash','بعد الاستعادة',$2)",[live.id,uuid()]);const after=await snapshot(recovery);assert.equal(Math.max(...after.receipts.map(r=>r.receipt_number)),Math.max(...p.receipts.map(r=>r.receipt_number))+1,'numbering continues after restore');
- }finally{await db.close();if(recovery)await recovery.close();}
+ }finally{if(db)await db.close();if(recovery)await recovery.close();}
 });
 test('CSV validation, escaping, checksum integrity and cash formula',async()=>{
  assert.deepEqual(parseCSV('a,b\r\n"a,b","سطر\nجديد"'),[['a','b'],['a,b','سطر\nجديد']]);assert.throws(()=>parseCSV('a\n"broken'));
