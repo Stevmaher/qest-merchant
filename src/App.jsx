@@ -1,3 +1,5 @@
+import LandingPage from './components/LandingPage';
+import {Capacitor} from '@capacitor/core';
 import LegalPage from './components/LegalPage';
 import SubscriptionPanel from './components/SubscriptionPanel';
 import PlatformAdmin from './components/PlatformAdmin';
@@ -61,7 +63,7 @@ function Application() {
  async function logout(){try{if(!demo){const {error}=await supabase.auth.signOut();if(error)throw error;}setDemo(false);setRole('owner');setData(null);setSession(null);setModal(null);setError('');setSection('collection');}catch(err){setError(errorMessage(err));}}
  if(!ready)return <div className="loading" role="status">جارٍ التحقق من تسجيل الدخول…</div>;
  if(recovering)return <div className="loading"><h1>تعيين كلمة مرور جديدة</h1><form onSubmit={changePassword}><label>كلمة المرور الجديدة<input name="password" type="password" minLength={8} maxLength={128} required autoComplete="new-password"/></label><label>تأكيد كلمة المرور<input name="confirm" type="password" minLength={8} required autoComplete="new-password"/></label><Alert>{error}</Alert><Button>حفظ كلمة المرور</Button></form></div>;
- if(!session&&!demo)return <><Alert>{error}</Alert><AuthCard onDemo={empty=>{const next=empty?makeDemoData():(readLocalDemo()||makeDemoData());if(empty){for(const key of ['customers','contracts','installments','payments','receipts','cashEntries','reversals','followUps','contractEvents','receiptCounters'])next[key]=[];}setData(next);setRole('owner');setDemo(true);setLastUpdated(new Date());setError('');}}/></>;
+ if(!session&&!demo)return <>{!Capacitor.isNativePlatform()&&<LandingPage/>}<div id="login"><Alert>{error}</Alert><AuthCard onDemo={empty=>{const next=empty?makeDemoData():(readLocalDemo()||makeDemoData());if(empty){for(const key of ['customers','contracts','installments','payments','receipts','cashEntries','reversals','followUps','contractEvents','receiptCounters'])next[key]=[];}setData(next);setRole('owner');setDemo(true);setLastUpdated(new Date());setError('');}}/></div></>;
  if(!data)return <div className="loading"><h2>جارٍ تحميل حساب المحل…</h2><Alert>{error}</Alert>{error&&<><Button onClick={()=>setRevision(r=>r+1)}>إعادة المحاولة</Button><Button variant="ghost" onClick={logout}>تسجيل الخروج</Button></>}</div>;
  const activeCount=data.contracts.filter(c=>c.status==='active').length;
  const contract=modal?.type==='ledger'?data.contracts.find(c=>c.id===modal.id):null;
