@@ -1,3 +1,7 @@
+# v2 update, November 21, 2026
+
+The older sections below describe the delivered v1.4 baseline. See LIVE-BACKEND.md for the current hosted schema, auth limits, real staff access, subscription administration and remaining release checks. No zero-vulnerability guarantee is made.
+
 # نتائج التحقق | الإصدار 1.1.0
 
 تاريخ الفحص: 21 نوفمبر 2026. Node.js 22.23.5، Vite 6.4.6، Chrome محلي. النتائج محلية، وليست قبولاً لـ Supabase المستضاف.
