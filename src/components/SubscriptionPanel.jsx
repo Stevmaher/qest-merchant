@@ -1,0 +1,6 @@
+import {Button} from './ui';
+export default function SubscriptionPanel({merchant}){
+ const pro=merchant.plan_tier==='pro'&&merchant.pro_until&&new Date(merchant.pro_until)>new Date();
+ const handle=import.meta.env.VITE_INSTAPAY_HANDLE,phone=import.meta.env.VITE_VODAFONE_CASH_NUMBER,contact=import.meta.env.VITE_SUPPORT_EMAIL;
+ return <section className="panel no-print"><h2>اشتراك وعد</h2><span className="badge">{pro?'Pro مفعّل':'الخطة المجانية'}</span><p>{pro?'عقود نشطة غير محدودة':'حتى 10 عقود نشطة. لا يتم حذف بياناتك عند انتهاء Pro.'}</p><p>تاريخ انتهاء Pro: {merchant.pro_until?new Date(merchant.pro_until).toLocaleString('ar-EG',{timeZone:'Africa/Cairo'}):'لا يوجد اشتراك مدفوع'}</p><h3>الدفع اليدوي</h3><p>الدفع عبر InstaPay أو فودافون كاش، ثم مراجعة التحويل وتفعيل الاشتراك يدوياً من إدارة وعد. لا يوجد تجديد تلقائي ولا حفظ بيانات كارت.</p><p>السعر بالجنيه المصري: لم يُعتمد بعد. تواصل مع الإدارة قبل أي تحويل.</p><dl><dt>InstaPay</dt><dd dir="ltr">{handle||'لم يتم نشر عنوان الاستقبال بعد'}</dd><dt>فودافون كاش</dt><dd dir="ltr">{phone||'لم يتم نشر رقم الاستقبال بعد'}</dd><dt>التواصل لإثبات التحويل</dt><dd>{contact||'بيانات الدعم قيد التجهيز'}</dd></dl><p>لا تحوّل لأي رقم غير معلن ومعتمد. قد يفرض مقدم التحويل رسوماً حسب شروطه. صورة الإيصال وحدها ليست تأكيداً للدفع.</p><small dir="ltr">معرّف المحل: {merchant.id}</small></section>;
+}
