@@ -48,5 +48,5 @@ const manifestPath='android/app/src/main/AndroidManifest.xml';let manifest=await
 <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
 <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
 </manifest>`);await writeFile(manifestPath,manifest);
-const path='android/app/build.gradle';let s=await readFile(path,'utf8');s=s.replace(/versionCode \d+/,'versionCode 30').replace(/versionName "[^"]+"/,'versionName "1.4.0"');await writeFile(path,s);
+const path='android/app/build.gradle';let s=await readFile(path,'utf8');s=s.replace(/versionCode \d+/,'versionCode 40').replace(/versionName "[^"]+"/,'versionName "2.0.0"');await writeFile(path,s);
 console.log('Waad Android project ready. Requires JDK 21 and Android SDK 36. Run npm run android:sync next.');
