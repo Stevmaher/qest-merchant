@@ -69,3 +69,7 @@
 - Native Classic SPP/ESC-POS plugin compiles in a successful assembleDebug. No physical printer output or Android 12 permission acceptance has been tested.
 - APK 1.3.0/code20 signature verifies and certificate matches the original 1.2.0 APK.
 - Live financial sync, actual shareable customer links, automated WhatsApp, BLE compatibility and physical printer acceptance are not complete. See FEATURES-MOBILE.md.
+
+- All changed GitHub source files were read back. One closing-brace indentation differs in localFirst.js, with no semantic change. Reconstructed returned source passes the 16 tests, production build and Android sync.
+- An Android 11 software emulator accepted APK installation, but platform services repeatedly disappeared while booting without hardware acceleration. Launch/splash pixels were not verified, and no native screenshot is represented as verified. Emulator was stopped. A physical-phone check of the updated centered splash is still required.
+- APK size 4,897,566 bytes; SHA-256 241da12323e3192293e7be0c3965c7b6a16a5a19ba5202e91a984e8bcd9e85fa. Drive download matches the local APK.
