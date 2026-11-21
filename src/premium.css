@@ -21,3 +21,5 @@ a{color:#245e42;text-underline-offset:4px}h1,h2,h3{font-weight:700}input[type=nu
 @media print{body:has(.overlay) .page>.workspace-section{display:block!important}}
 
 @media print{.merchant-workspace,.merchant-surface,.workspace-section,.page,#root{min-height:0!important;height:auto!important}.receipt-document{overflow:visible!important}}
+/* Separate the account preview action from the customer balance label. */
+.customer-heading>div:last-child{display:grid;gap:8px;justify-items:start;min-width:0}.customer-heading>div:last-child>.btn{margin-bottom:2px}.customer-heading>div:last-child>.amount{margin:0}
