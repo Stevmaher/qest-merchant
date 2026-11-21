@@ -2,7 +2,7 @@ import {readdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const root=new URL('../dist/',import.meta.url);
 async function files(dir,prefix=''){let result=[];for(const e of await readdir(dir,{withFileTypes:true})){const name=prefix+e.name;if(e.isDirectory())result.push(...await files(new URL(e.name+'/',dir),name+'/'));else result.push(name);}return result;}
-const names=(await files(root)).filter(n=>n!=='sw.js');const hash=createHash('sha256');for(const n of names){hash.update(n);hash.update(await readFile(new URL(n,root)));}const version=hash.digest('hex').slice(0,16);
+const names=(await files(root)).filter(n=>n!=='sw.js'&&n!=='admin.html'&&!n.startsWith('assets/admin-'));const hash=createHash('sha256');for(const n of names){hash.update(n);hash.update(await readFile(new URL(n,root)));}const version=hash.digest('hex').slice(0,16);
 const source=`const CACHE='waad-shell-${version}';
 const ASSETS=${JSON.stringify(names.map(n=>'/'+n))};
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
