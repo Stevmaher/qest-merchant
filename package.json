@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test --test-concurrency=1 tests/*.test.js",
     "test:ui": "node tests/ui.mjs && node tests/improvements-ui.mjs",
-    "android:sync": "npm run android:init && npm run build && cap sync android",
+    "android:sync": "npm run android:init && WAAD_NATIVE_BUILD=1 npm run build && cap sync android",
     "android:open": "cap open android",
     "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
     "android:init": "node scripts/prepare-brand.mjs && node scripts/setup-android.mjs",
