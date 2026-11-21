@@ -53,5 +53,5 @@ const manifestPath='android/app/src/main/AndroidManifest.xml';let manifest=await
 </intent-filter></activity>`);
 manifest=manifest.replace('android:allowBackup="true"','android:allowBackup="false"');
 await writeFile(manifestPath,manifest);
-const path='android/app/build.gradle';let s=await readFile(path,'utf8');s=s.replace(/versionCode \d+/,'versionCode 40').replace(/versionName "[^"]+"/,'versionName "2.0.0"');await writeFile(path,s);
+const path='android/app/build.gradle';let s=await readFile(path,'utf8');s=s.replace(/versionCode \d+/,'versionCode 41').replace(/versionName "[^"]+"/,'versionName "2.0.1"');await writeFile(path,s);
 console.log('Waad Android project ready. Requires JDK 21 and Android SDK 36. Run npm run android:sync next.');
