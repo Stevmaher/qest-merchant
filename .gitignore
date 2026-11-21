@@ -17,3 +17,5 @@ android/capacitor-cordova-android-plugins/
 # Reproducible native template, see MOBILE.md
 android/
 public/brand/*.png
+*.apk
+android-apk/
