@@ -1,4 +1,8 @@
 import {useId,useState} from 'react';
+import '@fontsource/tajawal/400.css';
+import '@fontsource/tajawal/500.css';
+import '@fontsource/tajawal/700.css';
+import '@fontsource/tajawal/800.css';
 import './plan-cards.css';
 export default function PlanCards({inApp=false}){
  const [choice,setChoice]=useState('');const noteId=useId();
