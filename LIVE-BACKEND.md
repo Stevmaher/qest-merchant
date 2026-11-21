@@ -6,13 +6,17 @@ React + Vite + Tailwind, Supabase Auth + Postgres. Arabic RTL. The separate `waa
 
 The client contains only a publishable API key. Database passwords and privileged API keys must never be put in VITE variables, source, APKs or browser storage. The original table names, rounding, installment schedule and cash formulas remain unchanged.
 
-Public self-signup is closed. The owner selected merchant self-registration with Google, replacing the earlier manual-password proposal. Google OAuth is configured in Testing mode for the founder test account; real callback acceptance is still pending. The web UI offers Google and existing-password login only, with no Email signup or automatic recovery promise. Native APK Google login is disabled until its return flow is implemented. This is a private pilot, not a public paid launch. Custom SMTP has not been configured. The founder's app account is separate from the Supabase dashboard account.
+Google-only signup is enabled at Supabase, with the Email provider, Phone, anonymous sign-in and manual linking disabled. Google OAuth audience is In production. The founder completed real web OAuth on the original immutable UUID, linked to its existing account. The free Pages homepage is verified in Search Console by an HTML tag that must stay in index.html. Brand-name/logo verification is separate and has not been completed; consent can still show the Supabase hostname.
+
+A synthetic Google-provider merchant passed hosted transactional default-plan, isolation and forged-role tests, then was rolled back. A real first-time OAuth signup by a second person has not been tested because no second Google account was available. Do not claim that narrower backend test proves Google's new-user callback. Email/password login is no longer offered or enabled. The founder uses Google.
+
+Android Google login now opens an external browser and returns to `app.waad.ledger://auth/callback`, then exchanges the authorization code using the app's PKCE verifier. No access token is accepted from a deep link. Warm/cold launch handlers and the exact Supabase redirect are configured. The APK compiles, but real installed-device Google completion remains untested. This is a test APK and an early pilot, not a paid launch.
 
 ## Database installation
 
 On a fresh project: apply `sql/schema.sql`, then `sql/003-live-staff.sql`, then `sql/005-platform-subscriptions.sql`. The deployed project additionally applies `sql/007-bind-founder.sql`; it contains this project's approved founder UUID and must not be blindly reused for a different owner. Do not also run 002 on a fresh database: it is already included in schema.sql. Existing v1.4 projects apply only the new 003 and 005 migrations after backup.
 
-The deployed project also applies 009-founder-stats.sql, which exposes aggregate counts only to the immutable founder account. Migration010 checks founder access and rejection of another user and anonymous calls. Migration008 separately checks the founder binding. All public tables have RLS. Financial writes use authorized SECURITY DEFINER RPCs with fixed search paths, row locks and stable request IDs. Base financial tables do not grant direct writes to authenticated users. Merchant plan fields cannot be changed through merchant settings.
+The deployed project also applies 009-founder-stats.sql, which exposes aggregate counts only to the immutable founder account. Migration010 checks founder access and rejection of another user and anonymous calls. Migration011 adds account suspension and migration012 tests it. Migration013 tests synthetic Google-provider defaults and isolation. Migration008 separately checks the founder binding. All public tables have RLS. Financial writes use authorized SECURITY DEFINER RPCs with fixed search paths, row locks and stable request IDs. Base financial tables do not grant direct writes to authenticated users. Merchant plan fields cannot be changed through merchant settings.
 
 Collectors join by an invitation to their confirmed Auth email and explicitly accept it. They receive only a collection projection: customer name/phone, contract item/status and current installments. They do not receive private customer notes, total contract pricing, payment history or backups. The server rejects owner-only operations even if a modified client calls them. Payment actor IDs come from auth.uid(), not a submitted role. Revocation takes effect on the next request.
 
@@ -28,7 +32,7 @@ Payment destination variables are intentionally blank in `.env.example`: VITE_IN
 
 ## Verification performed November 21, 2026
 
-- 19 local automated test groups pass, including a Postgres-compatible staff authorization suite.
+- 20 local automated test groups pass, including a Postgres-compatible staff authorization suite.
 - Hosted Postgres SQL acceptance: tenant isolation, rejected forged metadata, collector redaction, rejected owner-only operations, actor audit, payment idempotency, revocation, anonymous denial, RLS everywhere.
 - Hosted subscription acceptance: founder-only binding, no merchant self-upgrade, rejected changed retries, single audit entry, expired entitlement denied. Synthetic identities and financial data were enclosed in transactions and rolled back.
 - Direct database checks used encrypted TLS with Supabase's downloaded CA and hostname verification, not certificate bypass.
@@ -38,7 +42,7 @@ Payment destination variables are intentionally blank in `.env.example`: VITE_IN
 
 ## Still required before inviting pilot merchants
 
-1. Complete real Google OAuth callback acceptance, preserve the founder UUID, then test controlled new-merchant signup and enforce Google-only signup on the server. Email signup must not rely on hidden UI alone. Public signup stays off until these checks pass. The superseded manual-password design is historical, not an active dependency.
+1. Observe the first real new-merchant Google signup and installed Android Google round trip. The founder web callback and synthetic backend acceptance already passed, but are not substitutes for these paths. The superseded manual-password design is historical, not an active dependency.
 2. Founder login and founder subscription-admin visibility have been verified on the hosted app. Complete two-device financial sync, collector and account-switching acceptance. Local/demo screenshots are not proof of those paths.
 3. Verify the final hosted release and new APK against the delivered source. Do not call a pending deployment ready.
 4. Configure and approve payment destinations, support contact and prices.
@@ -47,4 +51,4 @@ Payment destination variables are intentionally blank in `.env.example`: VITE_IN
 
 ## Deliberate limits
 
-No automatic WhatsApp sending, no external customer-portal tokens, no BLE printer support, no physical-printer acceptance, no offline financial writes, no payment gateway, no guaranteed uptime or zero-vulnerability claim. Google web and native onboarding acceptance is incomplete. Founder account deactivation still needs a database-wide authorization guard and tests. These limits must remain visible in release notes until the relevant work is verified.
+No automatic WhatsApp sending, no external customer-portal tokens, no BLE printer support, no physical-printer acceptance, no offline financial writes, no payment gateway, no guaranteed uptime or zero-vulnerability claim. Real first-time merchant OAuth and installed native onboarding acceptance is incomplete. Founder account suspension is enforced in database policies and RPC authorization, inherits to active collectors, and was tested transactionally. It takes effect at the next request, does not delete records or change subscription dates, and cannot erase data already downloaded or photographed. The app clears its displayed data on the next disabled-account refresh response. The founder cannot suspend the platform-admin account. These limits must remain visible in release notes until the relevant work is verified.
