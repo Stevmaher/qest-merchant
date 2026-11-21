@@ -12,8 +12,9 @@
     "android:sync": "npm run android:init && npm run build && cap sync android",
     "android:open": "cap open android",
     "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
-    "android:init": "node scripts/setup-android.mjs",
-    "test:pwa": "node tests/pwa-ui.mjs"
+    "android:init": "node scripts/prepare-brand.mjs && node scripts/setup-android.mjs",
+    "test:pwa": "node tests/pwa-ui.mjs",
+    "prebuild": "node scripts/prepare-brand.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",
