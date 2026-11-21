@@ -73,3 +73,11 @@
 - All changed GitHub source files were read back. One closing-brace indentation differs in localFirst.js, with no semantic change. Reconstructed returned source passes the 16 tests, production build and Android sync.
 - An Android 11 software emulator accepted APK installation, but platform services repeatedly disappeared while booting without hardware acceleration. Launch/splash pixels were not verified, and no native screenshot is represented as verified. Emulator was stopped. A physical-phone check of the updated centered splash is still required.
 - APK size 4,897,566 bytes; SHA-256 241da12323e3192293e7be0c3965c7b6a16a5a19ba5202e91a984e8bcd9e85fa. Drive download matches the local APK.
+
+## v1.4.0
+
+- 18 test groups pass, including exact flat-per-deal margin, bounds, rounding and demo role permissions.
+- Existing UI tests pass at 320/390/1440. Pricing/staff UI tests pass at mobile/desktop: apply computed price, edit final total, save local quote, hide management/profit tools for collector, and record payments as collector.
+- Margin is flat per deal, not APR or reducing-balance interest. Original financial formulas and schema are unchanged. Real RPC receives only its existing parameters; cost/rate metadata persists in demo only.
+- Staff views are demo UI/handler guards, not secure multi-user accounts. Production membership/RLS/RPC/actor audit remains unimplemented, not merely untested.
+- Android 1.4.0/code30 assembles and uses the same signing certificate as 1.2/1.3. Native phone/printer/splash acceptance remains unverified as described above.
