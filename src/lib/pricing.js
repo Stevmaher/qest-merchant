@@ -1,0 +1,5 @@
+function cents(value){if(!/^\d+(\.\d{1,2})?$/.test(String(value)))throw new Error('أدخل سعراً صحيحاً حتى منزلتين عشريتين');const [a,b='']=String(value).split('.');return BigInt(a)*100n+BigInt(b.padEnd(2,'0'));}
+export function calculateMargin(price,percent){const cost=cents(price),rate=cents(percent);if(cost<=0n||cost>999999999999n)throw new Error('سعر الأصل خارج النطاق');if(rate>100000n)throw new Error('النسبة من 0 إلى 1000% للصفقة');const margin=(cost*rate+5000n)/10000n;const total=cost+margin;if(total>999999999999n)throw new Error('إجمالي الصفقة أكبر من الحد المسموح');return {cost:Number(cost)/100,percent:Number(rate)/100,margin:Number(margin)/100,total:Number(total)/100};}
+export function dealProfit(total,cost){return Math.round((Number(total)-Number(cost))*100)/100;}
+export const demoRolePermissions={owner:{collect:true,manage:true,viewProfit:true},collector:{collect:true,manage:false,viewProfit:false}};
+export function requireDemoPermission(role,permission){if(!demoRolePermissions[role]?.[permission])throw new Error('صلاحيات الموظف لا تسمح بهذا الإجراء في المعاينة');}
