@@ -1,0 +1,6 @@
+{
+  "appId": "app.waad.ledger",
+  "appName": "وعد",
+  "webDir": "dist",
+  "server": {"androidScheme": "https"}
+}
