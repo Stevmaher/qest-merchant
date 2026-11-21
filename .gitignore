@@ -4,3 +4,15 @@ dist/
 .env.*
 !.env.example
 *.log
+
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/
+android/capacitor-cordova-android-plugins/
+*.jks
+*.keystore
+
+# Reproducible native template, see MOBILE.md
+android/
